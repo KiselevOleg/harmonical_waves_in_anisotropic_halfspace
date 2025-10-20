@@ -1,0 +1,86 @@
+module math.consts
+	const real(8) pi=3.14159265358979d0
+	const real(8) e=2.718281828459045d0
+	const complex(8) ci=(0d0,1d0)
+	const complex(8) c0=(0d0,0d0)
+	const complex(8) c1=(1d0,0d0)
+endmodule
+
+module gloab_parameters.exceptional_parameters
+	pure real(8) function get_max_value_for_unlimited_parameters() result(f)
+		f=10000d0
+	endfunction
+	pure real(8) function get_max_value_for_small_parameters() result(f)
+		f=100d0
+	endfunction
+endmodule
+
+module math.furier_transform
+	complex(8) function transform(f,alpha) noexception {
+		entend,intent(in)::f !complex(8) function f(complex(8) x)
+		complex(8),intent(in)::alpha
+	}
+	complex(8) function inverse_transform(F,x) noexception {
+		entend,intent(in)::f !complex(8) function f(complex(8) alpha)
+		complex(8),intent(in)::x
+	}
+
+endmodule
+
+module parameters.load
+	
+	real(8),private::omega ! >=0 <=gloab_parameters.exceptional_parameters.get_max_value_for_unlimited_parameters()
+	real(8) getOmega() exceptional ! if omega is not setted
+	subroutine setOmega(omega) exceptional
+		real(8),intent(in)
+	endsubroutine
+	
+	real(8),extend,private::Q
+	real(8) function getQ(ind,alpha,beta) exceptional ! if Q is not setted
+		integer(4),inent(in)::ind ! 1,2,3
+		complex(8),intent(in)::alpha
+		complex(8),intent(in)::beta
+	endfunction
+	subroutine setQ(Q) noexception
+		entend,intent(in)::Q!real(8) function(integer(4),inent(in) ind,
+						complex(8),intent(in) alpha,complex(8),intent(in) beta) 
+	endsubroutine
+
+endmodule
+
+module parameters.material_parameters
+	
+	!!!!!!!!!!!!!!!real(8),private::h ! >=0 <=gloab_parameters.exceptional_parameters.get_max_value_for_unlimited_parameters()
+	real(8),private::rho ! >=0 <=gloab_parameters.exceptional_parameters.get_max_value_for_unlimited_parameters()
+
+	real(8),private::C(6,6)
+	real(8) function get_C(i,j) exceptional ! if there is at least 1 uninitiazited Cij then throw exception
+		integer(4),intent(in)::i,j! 1,2,3,4,5,6
+	endfunction 
+	real(8) function set_C(i,j,value) exceptional
+		integer(4),intent(in)::i,j! 1,2,3,4,5,6
+		real(8),intent(in)::value
+	endfunction
+	
+endmodule
+
+module grin.get_K
+	complex(8) function K(i,j,alpha,gamma,z) exceptional
+		integer(4),intent(in)::i,j ! 1,2,3
+		complex(8),intent(in)::alpha ! real(alpha)>0 real(alpha)<gloab_parameters.exceptional_parameters.get_max_value_for_unlimited_parameters()
+						!abs(aimag(alpha))<=gloab_parameters.exceptional_parameters.get_max_value_for_small_parameters()
+		real(8),intent(in)::gamma ! 0<=gamma<2*pi
+		real(8),intent(in)::z ! z<=0d0  -z<gloab_parameters.exceptional_parameters.get_max_value_for_unlimited_parameters()
+
+	endfunction
+emdmodule
+
+module integral_solution.make_u
+	complex(8) function u(i,x,y,z) exceptional
+		integer(4),intent(in)::i ! 1,2,3
+		real(8),intent(in)::x ! abs(x)<gloab_parameters.exceptional_parameters.get_max_value_for_unlimited_parameters()
+		real(8),intent(in)::y ! abs(y)<gloab_parameters.exceptional_parameters.get_max_value_for_unlimited_parameters()
+		real(8),intent(in)::z ! z<=0d0 and abs(z)<gloab_parameters.exceptional_parameters.get_max_value_for_unlimited_parameters()
+	endfunction
+emdmodule
+
