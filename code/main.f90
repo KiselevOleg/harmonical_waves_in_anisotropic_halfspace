@@ -1,7 +1,7 @@
 program main
+use global_test,only:run_all_tests
 implicit none
-    print*,123
-	
+	call run_all_tests()
 	
 	print*
 	print*
