@@ -51,7 +51,11 @@
 		</Configuration>
 	</Configurations>
 	<Files>
-		<Filter Name="Header Files" Filter="fi;fd;h;inc"/>
+		<Filter Name="tests" Filter="fi;fd;h;inc">
+		<File RelativePath=".\tests\global_test.f90"/>
+		<File RelativePath=".\tests\main_test.f90"/>
+		<File RelativePath=".\tests\test_tools.f90"/></Filter>
+		<Filter Name="NewFolder1"/>
 		<Filter Name="Resource Files" Filter="rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe"/>
 		<Filter Name="Source Files" Filter="f90;for;f;fpp;ftn;def;odl;idl">
 		<File RelativePath=".\code\main.f90"/></Filter>
